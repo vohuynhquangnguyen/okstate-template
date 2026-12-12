@@ -1,0 +1,24 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex(busy)
+*.run.xml
+*-blx.bib
+*.xdv
+_minted*/
+# Compiled output (the example PDF in example/ is kept on purpose)
+/main.pdf
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

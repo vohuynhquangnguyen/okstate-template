@@ -1,0 +1,33 @@
+\section{Subject Area Classification of Courses}
+
+The following table includes the name, credit hours, institution, grade
+awarded, and date of enrollment of all courses supporting my research. Note
+that
+\begin{itemize}
+  \item \fillin{Explain any non-US grading scale, e.g. grades from XYZ University
+        (XU for short) are reported out of five (5), where 5 is the highest grade.}
+  \item Courses whose credit hours are marked with the asterisk (\ectsmark) are
+        organized according to the European Credit Transfer and Accumulation
+        System (ECTS), where two (2) ECTS equal one (1) US credit hour.
+        \fillin{(Delete this bullet if it does not apply.)}
+  \item The enrollment date is written as Year + Semester (S for Spring, Su for
+        Summer, and F for Fall).
+\end{itemize}
+
+% Usage:
+%   \subjectarea{Area name}
+%   \classcourse{Course ID}{Name}{Inst.}{Credit hours}{Grade}{Program}{Date}
+% Use -- for a grade that is not yet awarded.
+\begin{classificationtable}
+  \subjectarea{Mathematics}
+  \classcourse{MATH-0000}{Course Name}{UNIV}{3}{A}{PhD}{2024 F}
+  \classcourse{MATH-0000}{Course Name}{XU}{5\ectsmark}{5}{MSc}{2019 S}
+  \subjectarea{Optimization}
+  \classcourse{IEM-0000}{Course Name}{UNIV}{3}{A}{PhD}{2023 F}
+  \classcourse{IEM-0000}{A Course With a Long Name That Wraps Onto a Second Line}{UNIV}{3}{B}{PhD}{2024 S}
+  \subjectarea{Probability and Statistics}
+  \classcourse{STAT-0000}{Course Name}{UNIV}{3}{A}{PhD}{2023 F}
+  \classcourse{STAT-0000}{Course Name}{UNIV}{3}{--}{PhD}{2026 S}
+\end{classificationtable}
+\vspace{-6pt}
+{\footnotesize \ectsmark\ European Credit Transfer and Accumulation System (ECTS) credits.\par}

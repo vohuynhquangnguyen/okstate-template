@@ -1,0 +1,26 @@
+% =====================================================================
+%  PhD Plan of Study -- LaTeX template
+%  Compile with pdfLaTeX + BibTeX (Overleaf default works out of the box).
+%  1. Fill in your details in  info.tex
+%  2. Write each section in    sections/
+%  3. Add references to        references.bib
+% =====================================================================
+\documentclass[10pt,a4paper]{article}   % change a4paper to letterpaper if your department asks for it
+
+\input{pos-style}   % layout, packages and helper macros (no need to edit)
+\input{info}        % YOUR details: name, department, committee, date
+
+\begin{document}
+
+\input{sections/00-titlepage}
+\input{sections/01-background}
+\input{sections/02-objectives}
+\input{sections/03-research-emphasis}
+\input{sections/04-course-classification}
+\input{sections/05-plan-of-study}
+\input{sections/06-timeline}
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,144 @@
+% ---------------------------------------------------------------------
+%  pos-style.tex -- packages, page layout and helper macros.
+%  You normally do not need to edit this file.
+% ---------------------------------------------------------------------
+\makeatletter
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Title-page fields (set them in info.tex) ------------------
+\newcommand{\studentname}[1]{\def\@studentname{#1}}
+\newcommand{\studentrole}[1]{\def\@studentrole{#1}}
+\newcommand{\degreename}[1]{\def\@degreename{#1}}
+\newcommand{\department}[1]{\def\@department{#1}}
+\newcommand{\university}[1]{\def\@university{#1}}
+\newcommand{\submissiondate}[1]{\def\@submissiondate{#1}}
+\def\@studentname{Student Name}
+\def\@studentrole{PhD Student}
+\def\@degreename{Doctorate of Philosophy}
+\def\@department{Department Name}
+\def\@university{University Name}
+\def\@submissiondate{\today}
+\newcommand{\thestudentname}{\@studentname}
+\newcommand{\thestudentrole}{\@studentrole}
+\newcommand{\thedegreename}{\@degreename}
+\newcommand{\thedepartment}{\@department}
+\newcommand{\theuniversity}{\@university}
+\newcommand{\thesubmissiondate}{\@submissiondate}
+
+% ---------- Committee -------------------------------------------------
+% \committeechair{Title Name}{Department}{Institution}{email}
+% \committeemember{Title Name}{Department}{Institution}{email}
+% Members are listed in the order they are declared.
+\newcommand{\thechairblock}{}
+\newcommand{\thememberblocks}{}
+\newcommand{\pos@person}[4]{#1\\#2\\#3\\E-mail: \texttt{#4}}
+\newcommand{\committeechair}[4]{%
+  \gdef\thechairblock{\pos@person{#1}{#2}{#3}{#4}}}
+\newcommand{\committeemember}[4]{%
+  \g@addto@macro\thememberblocks{\pos@person{#1}{#2}{#3}{#4}\par\medskip}}
+
+% ---------- Placeholder highlighting ----------------------------------
+% \fillin{...} prints red text so unfinished parts are easy to spot.
+% To hide the colour in the final version, uncomment the second line.
+\newcommand{\fillin}[1]{\textcolor{red}{#1}}
+% \renewcommand{\fillin}[1]{#1}
+
+% ---------- Course tables ---------------------------------------------
+% Notes under tables
+\newcommand{\ectsmark}{$^{*}$}
+
+% Section 4: subject-area classification table
+%   \begin{classificationtable}
+%     \subjectarea{Mathematics}
+%     \classcourse{ID}{Name}{Inst.}{Credit hours}{Grade}{Program}{Date}
+%   \end{classificationtable}
+\newenvironment{classificationtable}{%
+  \small
+  \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+  \begin{longtable}{@{}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}ccccc@{}}
+    \toprule
+    \textbf{Course ID} & \textbf{Name} & \textbf{Inst.} &
+    \shortstack{\textbf{Credit}\\\textbf{Hours}} &
+    \shortstack{\textbf{Grade}\\\textbf{Awarded}} &
+    \textbf{Program} & \textbf{Date} \\
+    \endfirsthead
+    \toprule
+    \textbf{Course ID} & \textbf{Name} & \textbf{Inst.} &
+    \shortstack{\textbf{Credit}\\\textbf{Hours}} &
+    \shortstack{\textbf{Grade}\\\textbf{Awarded}} &
+    \textbf{Program} & \textbf{Date} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{7}{r@{}}{\emph{Continued on next page}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+  \end{longtable}
+}
+\newcommand{\subjectarea}[1]{%
+  \midrule \multicolumn{7}{@{}l}{\textbf{#1}} \\* \midrule}
+\newcommand{\classcourse}[7]{#1 & #2 & #3 & #4 & #5 & #6 & #7 \\}
+
+% Section 5: chronological plan of study table
+%   \begin{plantable}
+%     \term{Fall 2024}
+%     \plancourse{ID}{Name}{Credit hours}{Institution}{Grade}
+%   \end{plantable}
+\newenvironment{plantable}{%
+  \small
+  \setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}
+  \begin{longtable}{@{}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}ccc@{}}
+    \toprule
+    \textbf{Course ID} & \textbf{Name} &
+    \shortstack{\textbf{Credit}\\\textbf{Hours}} &
+    \textbf{Institution} & \textbf{Grade} \\
+    \endfirsthead
+    \toprule
+    \textbf{Course ID} & \textbf{Name} &
+    \shortstack{\textbf{Credit}\\\textbf{Hours}} &
+    \textbf{Institution} & \textbf{Grade} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r@{}}{\emph{Continued on next page}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+  \end{longtable}
+}
+\newcommand{\term}[1]{%
+  \midrule \multicolumn{5}{@{}l}{\textbf{#1}} \\* \midrule}
+\newcommand{\plancourse}[5]{#1 & #2 & #3 & #4 & #5 \\}
+
+% Section 6: milestone table
+%   \begin{milestonetable}
+%     \milestone{Qualifying Exam}{2025 Fall}
+%   \end{milestonetable}
+\newenvironment{milestonetable}{%
+  \begin{longtable}{@{}p{0.75\textwidth}r@{}}
+    \toprule
+    \textbf{Major Milestone} & \textbf{Timeline} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endlastfoot
+}{%
+  \end{longtable}
+}
+\newcommand{\milestone}[2]{#1 & #2 \\}
+
+\makeatother
