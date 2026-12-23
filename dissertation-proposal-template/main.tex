@@ -1,0 +1,52 @@
+% =====================================================================
+%  Ph.D. Dissertation Proposal -- LaTeX template
+%  Compile with pdfLaTeX + BibTeX (Overleaf default works out of the box).
+%  1. Fill in your details in  info.tex
+%  2. Write each section in    sections/
+%  3. Add references to        references.bib
+%  4. Put figures in           figures/
+%
+%  Everything in RED is placeholder text or a note to you. When you are
+%  done, set \showplaceholdersfalse in info.tex.
+% =====================================================================
+\documentclass[12pt,letterpaper]{article}
+
+\input{proposal-style}   % layout, packages and helper macros
+\input{info}             % YOUR details: title, name, committee, dates
+
+\begin{document}
+
+% ---------- Title page ----------
+\input{sections/00-titlepage}
+
+% ---------- Table of contents ----------
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% ---------- Main body (keep this order) ----------
+\input{sections/01-introduction}
+\input{sections/02-statement-of-problem}
+\input{sections/03-background}
+\input{sections/04-hypotheses-objectives}
+\input{sections/05-research-plan}
+\input{sections/06-evaluation}
+
+% ---------- Bibliography ----------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Bibliography}
+\renewcommand{\refname}{Bibliography}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+% ---------- Appendices ----------
+\clearpage
+\appendix
+\input{sections/07-appendices}
+
+\end{document}

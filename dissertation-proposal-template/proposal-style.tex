@@ -1,0 +1,78 @@
+% ---------------------------------------------------------------------
+%  proposal-style.tex -- packages, page layout and helper macros.
+%  You normally do not need to edit this file, except to add your own
+%  notation at the bottom.
+% ---------------------------------------------------------------------
+
+% ---------- Page layout and fonts ----------
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\setlength{\emergencystretch}{2em}
+\onehalfspacing  % switch to \doublespacing if your committee prefers
+
+% ---------- Mathematics ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+
+% ---------- Tables, figures, lists, algorithms ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+% ---------- Gantt chart ----------
+\usepackage{pgfgantt}
+
+% ---------- Colours, links, citations ----------
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% ---------- Table of contents style ----------
+\usepackage[titles]{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% ---------- Placeholders ----------
+% \fillin{...} : placeholder text to replace.
+% \todo{...}   : advice to you; it does not belong in the final text.
+% \figurebox{height}{text} : stand-in for a figure you have not made yet.
+\newif\ifshowplaceholders
+\showplaceholderstrue
+\DeclareRobustCommand{\fillin}[1]{\leavevmode\ifshowplaceholders{\color{red}#1}\else#1\fi}
+\pdfstringdefDisableCommands{\def\fillin#1{#1}}
+\newcommand{\todo}[1]{\ifshowplaceholders\leavevmode{\color{red}\textbf{[Note: #1]}}\fi}
+\newcommand{\figurebox}[2]{%
+  \fbox{\parbox[c][#1][c]{0.92\linewidth}{\centering\small\fillin{#2}}}}
+
+% ---------- Front-matter fields (set them in info.tex) ----------
+\makeatletter
+\newcommand{\proposaltitle}[1]{\def\theproposaltitle{#1}}
+\newcommand{\studentname}[1]{\def\thestudentname{#1}\hypersetup{pdfauthor={#1}}}
+\newcommand{\studentrole}[1]{\def\thestudentrole{#1}}
+\newcommand{\department}[1]{\def\thedepartment{#1}}
+\newcommand{\university}[1]{\def\theuniversity{#1}}
+\newcommand{\submissiondate}[1]{\def\thesubmissiondate{#1}}
+\newcommand{\completiondate}[1]{\def\thecompletiondate{#1}}
+
+% Members are listed in the order they are declared.
+\newcommand{\thechairblock}{}
+\newcommand{\thememberblocks}{}
+\newcommand{\prop@person}[4]{#1\\#2\\#3\\E-mail: \texttt{#4}}
+\newcommand{\committeechair}[4]{%
+  \gdef\thechairblock{\prop@person{#1}{#2}{#3}{#4}}}
+\newcommand{\committeemember}[4]{%
+  \g@addto@macro\thememberblocks{\prop@person{#1}{#2}{#3}{#4}\par\vspace{0.15in}}}
+\makeatother
+
+% ---------- Notation (add your own here) ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\vx}{\bm{x}}

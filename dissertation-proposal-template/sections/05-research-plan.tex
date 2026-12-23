@@ -1,0 +1,164 @@
+% =====================================================================
+%  Research Plan and Procedures
+%  Explain how the hypotheses or goals and the objectives will be met.
+%  Walk the committee through the research activity, the methodology and
+%  the validation, and give a DETAILED TIME ESTIMATE WITH A GANTT CHART.
+% =====================================================================
+\section{Research Plan and Procedures}
+\label{sec:research-plan}
+The research proceeds in five phases. Phase~0 covers completed
+preliminary work, Phases~1 to~3 carry out Studies~I to~III, and Phase~4
+integrates the results into the dissertation.
+
+% ---------------------------------------------------------------------
+\subsection{Phase 0: Preliminary Work (Completed)}
+\label{subsec:phase0}
+\begin{itemize}[leftmargin=*]
+  \item \fillin{Completed study, tool, or data set, with its publication.}
+  \item \fillin{Other groundwork, such as a pilot study or interviews with
+    practitioners, and what it changed in the plan.}
+\end{itemize}
+Selected preliminary results are summarized in \cref{app:prelim}.
+
+% ---------------------------------------------------------------------
+\subsection{Phase 1: \fillin{Short Title} (Study I)}
+\label{subsec:phase1}
+
+\paragraph{Status.} \fillin{Not started, in progress, or completed, with
+the target venue.}
+
+\paragraph{Step 1.1: \fillin{Formulation} (O1.1).} \fillin{What you will
+do, with which method, and what the step produces.} \Cref{alg:example} shows how to typeset an algorithm.
+
+\begin{algorithm}[H]
+  \caption{\fillin{Example algorithm: gradient descent}}
+  \label{alg:example}
+  \KwIn{objective $f$; starting point $\vx^0$; step size $\eta$; tolerance $\epsilon$}
+  \For{$k=0,1,2,\dots$}{
+    $\vx^{k+1}\gets\vx^k-\eta\nabla f(\vx^k)$\;
+    \lIf{$\norm{\nabla f(\vx^{k+1})}\le\epsilon$}{\textbf{break}}
+  }
+  \KwOut{$\vx^{k+1}$}
+\end{algorithm}
+
+\paragraph{Step 1.2: \fillin{Implementation or data collection} (O1.2).}
+\fillin{Data, instruments, or software, with sample sizes or instance sets.}
+
+\paragraph{Step 1.3: \fillin{Analysis} (O1.3).} \fillin{The analysis or
+proof technique, and the fallback if it does not work.}
+
+\paragraph{Step 1.4: \fillin{Experiments} (O1.4).} \fillin{The
+experimental design: factors, levels, replications, and baselines.}
+
+% ---------------------------------------------------------------------
+\subsection{Phase 2: \fillin{Short Title} (Study II)}
+\label{subsec:phase2}
+
+\paragraph{Status.} \fillin{Not started, in progress, or completed, with
+the target venue.}
+
+\paragraph{Step 2.1: \fillin{Formulation} (O2.1).} \fillin{What you will
+do, with which method, and what the step produces.}
+
+\paragraph{Step 2.2: \fillin{Implementation or data collection} (O2.2).}
+\fillin{Data, instruments, or software, with sample sizes or instance sets.}
+
+\paragraph{Step 2.3: \fillin{Analysis} (O2.3).} \fillin{The analysis or
+proof technique, and the fallback if it does not work.}
+
+\paragraph{Step 2.4: \fillin{Experiments} (O2.4).} \fillin{The
+experimental design: factors, levels, replications, and baselines.}
+
+% ---------------------------------------------------------------------
+\subsection{Phase 3: \fillin{Short Title} (Study III)}
+\label{subsec:phase3}
+
+\paragraph{Status.} \fillin{Not started, in progress, or completed, with
+the target venue.}
+
+\paragraph{Step 3.1: \fillin{Formulation} (O3.1).} \fillin{What you will
+do, with which method, and what the step produces.}
+
+\paragraph{Step 3.2: \fillin{Implementation or data collection} (O3.2).}
+\fillin{Data, instruments, or software, with sample sizes or instance sets.}
+
+\paragraph{Step 3.3: \fillin{Analysis} (O3.3).} \fillin{The analysis or
+proof technique, and the fallback if it does not work.}
+
+\paragraph{Step 3.4: \fillin{Experiments} (O3.4).} \fillin{The
+experimental design: factors, levels, replications, and baselines.}
+
+% ---------------------------------------------------------------------
+\subsection{Phase 4: Integration and Dissertation Writing}
+\label{subsec:phase4}
+\fillin{Combine the studies, release code and data, prepare journal
+manuscripts, write the dissertation, and defend.}
+
+% ---------------------------------------------------------------------
+\subsection{Validation}
+\label{subsec:validation}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Correctness.} \fillin{How each result is checked against a
+    trusted reference.}
+  \item \textbf{Model validity.} \fillin{How the model or simulator is
+    compared with real data.}
+  \item \textbf{Reproducibility.} \fillin{Number of replications, random
+    seeds, and how code and data are archived.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Timeline}
+\label{subsec:timeline}
+\Cref{fig:gantt} gives the detailed schedule.
+\todo{All dates in the chart are examples. The two dates after the chart options set the first and last month.}
+
+% Usage (dates are YYYY-MM):
+%   \ganttgroup{Phase}{start}{end} \\
+%   \ganttbar{Task (objective)}{start}{end} \\
+%   \ganttmilestone{Event}{month} \\      <- no \\ after the last row
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{ganttchart}[
+    time slot format=isodate-yearmonth,
+    time slot unit=month,
+    x unit=0.62cm,
+    y unit chart=0.55cm,
+    vgrid={*1{gray!30,dotted}},
+    title height=1,
+    bar/.append style={fill=blue!35},
+    group/.append style={fill=black!70},
+    milestone/.append style={fill=red!70},
+    bar label font=\small,
+    group label font=\small\bfseries,
+    milestone label font=\small\itshape,
+  ]{2030-01}{2031-12}
+  \gantttitlecalendar{year, month=letter} \\
+  \ganttgroup{Phase 1: Study I}{2030-01}{2030-08} \\
+  \ganttbar{Formulation (O1.1)}{2030-01}{2030-02} \\
+  \ganttbar{Implementation (O1.2)}{2030-02}{2030-04} \\
+  \ganttbar{Analysis (O1.3)}{2030-04}{2030-06} \\
+  \ganttbar{Experiments (O1.4)}{2030-05}{2030-07} \\
+  \ganttbar{Manuscript}{2030-07}{2030-08} \\
+  \ganttgroup{Phase 2: Study II}{2030-06}{2031-02} \\
+  \ganttbar{Formulation (O2.1)}{2030-06}{2030-07} \\
+  \ganttbar{Implementation (O2.2)}{2030-08}{2030-10} \\
+  \ganttbar{Analysis (O2.3)}{2030-10}{2030-12} \\
+  \ganttbar{Experiments (O2.4)}{2030-11}{2031-01} \\
+  \ganttbar{Manuscript}{2031-01}{2031-02} \\
+  \ganttgroup{Phase 3: Study III}{2030-12}{2031-08} \\
+  \ganttbar{Formulation (O3.1)}{2030-12}{2031-01} \\
+  \ganttbar{Implementation (O3.2)}{2031-02}{2031-04} \\
+  \ganttbar{Analysis (O3.3)}{2031-04}{2031-06} \\
+  \ganttbar{Experiments (O3.4)}{2031-05}{2031-07} \\
+  \ganttbar{Manuscript}{2031-07}{2031-08} \\
+  \ganttgroup{Phase 4: Integration and writing}{2031-06}{2031-12} \\
+  \ganttbar{Dissertation writing}{2031-06}{2031-10} \\
+  \ganttmilestone{Proposal defense}{2030-01} \\
+  \ganttmilestone{Draft to committee}{2031-10} \\
+  \ganttmilestone{Final defense}{2031-12}
+\end{ganttchart}%
+}
+\caption{Gantt chart of the proposed research. \fillin{Dates are examples.}}
+\label{fig:gantt}
+\end{figure}

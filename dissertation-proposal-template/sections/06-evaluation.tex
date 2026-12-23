@@ -1,0 +1,100 @@
+% =====================================================================
+%  Evaluation of the Research Results or Applications
+%  Explain how each hypothesis or goal and each specific objective will
+%  be tested with the data collected by the research plan.
+% =====================================================================
+\section{Evaluation of the Research Results or Applications}
+\label{sec:evaluation}
+This section explains how each hypothesis and objective in
+\cref{sec:hypotheses} will be tested with the data from
+\cref{sec:research-plan}. \Cref{tab:eval-map} gives the overview.
+
+\begin{table}[H]
+\centering
+\caption{Mapping of hypotheses and objectives to data and tests.}
+\label{tab:eval-map}
+\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Item} & \textbf{Data (from)} & \textbf{Test or criterion} \\
+\midrule
+H1a, O1.1, O1.2 & \fillin{Data} (Steps 1.1--1.2) & \fillin{Threshold met in the required share of cases} \\
+O1.3 & \fillin{Proof or fitted model} (Step 1.3) & \fillin{Prediction matches observation} \\
+H1b, O1.4 & \fillin{Data} (Step 1.4) & \fillin{Paired test against the baseline} \\
+\addlinespace
+H2a, O2.1, O2.2 & \fillin{Data} (Steps 2.1--2.2) & \fillin{Threshold met in the required share of cases} \\
+O2.3 & \fillin{Proof or fitted model} (Step 2.3) & \fillin{Prediction matches observation} \\
+H2b, O2.4 & \fillin{Data} (Step 2.4) & \fillin{Paired test against the baseline} \\
+\addlinespace
+H3a, O3.1, O3.2 & \fillin{Data} (Steps 3.1--3.2) & \fillin{Threshold met in the required share of cases} \\
+O3.3 & \fillin{Proof or fitted model} (Step 3.3) & \fillin{Prediction matches observation} \\
+H3b, O3.4 & \fillin{Data} (Step 3.4) & \fillin{Paired test against the baseline} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\todo{Every hypothesis and objective in \cref{sec:hypotheses} should appear in this table or in the text below.}
+
+% ---------------------------------------------------------------------
+\subsection{Performance Metrics}
+\label{subsec:metrics}
+\paragraph{\fillin{Accuracy.}} \fillin{Define each metric with a formula, for
+example the relative error}
+\begin{equation}
+  e_{\mathrm{rel}}=\frac{\norm{\vx-\vx^\star}_2}{\norm{\vx^\star}_2},
+  \label{eq:rel-error}
+\end{equation}
+\fillin{where $\vx^\star$ is the reference solution.}
+
+\paragraph{\fillin{Efficiency.}} \fillin{Time, cost, energy, or another
+resource, and how it is measured.}
+
+% ---------------------------------------------------------------------
+\subsection{Testing Hypothesis H1}
+\label{subsec:eval-h1}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{H1a.} \fillin{What is recorded for each instance or
+    subject, and the rule that decides whether H1a is supported.}
+  \item \textbf{H1b.} \fillin{The statistic reported, the test used, for
+    example a one-sided Wilcoxon signed-rank test at $\alpha=0.05$, and the
+    decision rule.}
+  \item \textbf{Ablations and sensitivity.} \fillin{Which components are
+    removed and which parameters are varied to explain the result.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Testing Hypothesis H2}
+\label{subsec:eval-h2}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{H2a.} \fillin{What is recorded for each instance or
+    subject, and the rule that decides whether H2a is supported.}
+  \item \textbf{H2b.} \fillin{The statistic reported, the test used, for
+    example a one-sided Wilcoxon signed-rank test at $\alpha=0.05$, and the
+    decision rule.}
+  \item \textbf{Ablations and sensitivity.} \fillin{Which components are
+    removed and which parameters are varied to explain the result.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Testing Hypothesis H3}
+\label{subsec:eval-h3}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{H3a.} \fillin{What is recorded for each instance or
+    subject, and the rule that decides whether H3a is supported.}
+  \item \textbf{H3b.} \fillin{The statistic reported, the test used, for
+    example a one-sided Wilcoxon signed-rank test at $\alpha=0.05$, and the
+    decision rule.}
+  \item \textbf{Ablations and sensitivity.} \fillin{Which components are
+    removed and which parameters are varied to explain the result.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Applications}
+\label{subsec:applications}
+\fillin{Name the application areas or case studies, where the data come
+from, and what a useful result looks like to the people who would use it.}
+
+% ---------------------------------------------------------------------
+\subsection{Future Directions}
+\label{subsec:future}
+\fillin{Work that follows from the dissertation but is outside its scope,
+such as larger deployments, partnerships, or new problem classes.}
